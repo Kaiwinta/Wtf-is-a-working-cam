@@ -8,12 +8,14 @@
 #pragma once
 
 #include "AEffect.hpp"
+#include "VerticalConfig.hpp"
 
 namespace camshit::effects::reverse::vertical {
 
     class Vertical : public AEffect {
         public:
             Vertical() = default;
+            Vertical(VerticalConfig config) : AEffect(config) {}
             ~Vertical() override = default;
 
             void applyEffect(unsigned char* frame_data, size_t height, size_t width) override;

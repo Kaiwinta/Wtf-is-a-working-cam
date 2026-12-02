@@ -1,0 +1,54 @@
+# Q — saturated, scrambled, and split
+Q | Disco |
+Q | FlyEffect | frequency:"4" runFreq:"60"
+Q | SquareSplit | width:"16" height:"9" runFreq:"70"
+Q | Horizontal |
+
+# W — channel swaps with a vertical flip and color blast
+W | ColorScales | red:"255" green:"25" blue:"200" runFreq:"80"
+W | MiddleDuplication | red blue runFreq:"60"
+W | FlyEffect | frequency:"8" runFreq:"45"
+W | Reverse | vertical runFreq:"50"
+
+# E — grayscale fragments, then scramble them
+E | GrayScales |
+E | SquareSplit | width:"32" height:"18" runFreq:"45"
+E | MiddleDuplication | red green blue runFreq:"70"
+E | FlyEffect | frequency:"3" runFreq:"35"
+
+# R — animated image layered over a disco effect
+R | Image | path:"./test.gif" x:"150" y:"100" frameDelay:"2"
+R | Disco |
+R | Reverse | vertical runFreq:"50"
+
+# T — test effect plus an image and a color shift
+T | Test |
+T | Image | path:"./test.png" x:"300" y:"150"
+T | ColorScales | red:"30" green:"220" blue:"255" runFreq:"65"
+
+# Y — frequent large block reshuffles
+Y | SquareSplit | width:"8" height:"6" runFreq:"80"
+Y | SquareSplit | width:"20" height:"12" runFreq:"40"
+Y | Horizontal |
+Y | FlyEffect | frequency:"10" runFreq:"50"
+
+# U — mirror-like channel duplication with color cycling
+U | MiddleDuplication | red green blue |
+U | Disco |
+U | ColorScales | red:"255" green:"80" blue:"20" runFreq:"50"
+
+# I — image overlays at several positions
+I | Image | path:"./test.png" x:"0" y:"0"
+I | Image | path:"./test.png" x:"300" y:"150" runFreq:"70"
+I | Image | path:"./test.gif" x:"600" y:"250" frameDelay:"3"
+I | FlyEffect | frequency:"12" runFreq:"35"
+
+# O — combine flips, grayscale, and block shuffling
+O | GrayScales |
+O | Reverse | vertical
+O | Reverse | horizontal runFreq:"60"
+O | SquareSplit | width:"10" height:"5" runFreq:"60"
+
+# G — horizontal tears with RGB channel separation
+G | ScanlineTear | bandHeight:"5" maxOffset:"90" intensity:"85" rgbOffset:"5" runFreq:"30"
+G | ScanlineTear | bandHeight:"3" maxOffset:"180" intensity:"85" rgbOffset:"150" runFreq:"20"
