@@ -11,12 +11,14 @@
 #include <iostream>
 
 #include "ParamUtils.hpp"
+#include "AEffectConfig.hpp"
 
 namespace camshit::effects::random::flyEffect {
-    class FlyEffectConfig {
+    class FlyEffectConfig : public AEffectConfig {
     public:
-        FlyEffectConfig(unsigned int frequency) : frequency(frequency) {}
-        FlyEffectConfig(std::string params) {
+        FlyEffectConfig(unsigned int frequency) 
+            : frequency(frequency) {}
+        FlyEffectConfig(std::string params) : AEffectConfig(params) {
             frequency = parser::utils::ParamUtils::getParamValueOrDefault<unsigned int>(params, "frequency", 1, [](const std::string& str) {
                 return std::stoi(str);
             });

@@ -11,12 +11,13 @@
 #include <iostream>
 
 #include "ParamUtils.hpp"
+#include "AEffectConfig.hpp"
 
 namespace camshit::effects::random::squareSplit {
-    class SquareSplitConfig {
+    class SquareSplitConfig : public AEffectConfig {
         public:
             SquareSplitConfig(unsigned int width, unsigned int height) : nbWidthRectangles(width), nbHeightRectangles(height) {}
-            SquareSplitConfig(std::string params) {
+            SquareSplitConfig(std::string params) : AEffectConfig(params) {
                 nbWidthRectangles = parser::utils::ParamUtils::getParamValueOrDefault<unsigned int>(params, "width", 1, [](const std::string& str) {
                     return std::stoi(str);
                 });
