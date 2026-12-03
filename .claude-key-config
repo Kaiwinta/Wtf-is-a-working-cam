@@ -56,4 +56,5 @@ G | ScanlineTear | bandHeight:"3" maxOffset:"180" intensity:"85" rgbOffset:"5" r
 G | Reverse | vertical effectPart:"face"
 
 # B - Face border
-B | Border | effectPart:"face" green:"255" thickness:"2"
+B | Border | effectPart:"face" green:"255" thickness:"2" runFreq:"50"
+B | Border | effectPart:"face" red:"255" thickness:"2" runFreq:"10"

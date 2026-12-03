@@ -7,7 +7,7 @@ void Border::applyEffectToRegion(unsigned char* frame_data, size_t height, size_
     const int t = _config.getThickness();
     cv::rectangle(img,
                   cv::Rect(t / 2, t / 2, img.cols - t, img.rows - t),
-                  cv::Scalar(_config.getBlue(), _config.getGreen(), _config.getRed()),
+                  cv::Scalar(_config.getRed(), _config.getGreen(), _config.getBlue()),
                   t);
 }
 }  // namespace camshit::effects::border
