@@ -13,6 +13,7 @@ set(CMAKE_BUILD_TYPE Release)
 # Find SDL2
 find_package(SDL2 REQUIRED)
 include_directories(${SDL2_INCLUDE_DIRS})
+find_package(OpenCV REQUIRED COMPONENTS core)
 
 
 # Source files
@@ -27,19 +28,20 @@ set(SOURCES
     src/VirtualCamera/VirtualCamera.cpp
     src/Display/Sdl2.cpp
 
+    src/Effects/AEffect.cpp
     src/Effects/ColorScales/ColorScales.cpp
-
     src/Effects/Random/MiddleDuplication/MiddleDuplication.cpp
     src/Effects/Random/SquareSplit/SquareSplit.cpp
     src/Effects/Random/FlyEffect/FlyEffect.cpp
     src/Effects/Random/ScanlineTear/ScanlineTear.cpp
     src/Effects/Random/Tests/Test.cpp
-
     src/Effects/Reverse/Reverse.cpp
     src/Effects/Reverse/Vertical/Vertical.cpp
     src/Effects/Reverse/Horizontal/Horizontal.cpp
-
     src/Effects/Texture/Image/Image.cpp
+    src/Effects/Border/Border.cpp
+
+    src/Tracker/FaceTracker.cpp
 
     dependencies/gifdec/gifdec.c
 )
@@ -59,7 +61,9 @@ target_include_directories(camShit PRIVATE
     ${PROJECT_SOURCE_DIR}/src/Display
     ${PROJECT_SOURCE_DIR}/src/Enum
     ${PROJECT_SOURCE_DIR}/src/Effects
+    ${OpenCV_INCLUDE_DIRS}
     ${PROJECT_SOURCE_DIR}/src/Effects/Reverse
+    ${PROJECT_SOURCE_DIR}/src/Effects/Border
     ${PROJECT_SOURCE_DIR}/src/Effects/Random
     ${PROJECT_SOURCE_DIR}/src/Effects/Random/MiddleDuplication
     ${PROJECT_SOURCE_DIR}/src/Effects/Random/SquareSplit
@@ -71,12 +75,17 @@ target_include_directories(camShit PRIVATE
     ${PROJECT_SOURCE_DIR}/src/Effects/Reverse/Horizontal
     ${PROJECT_SOURCE_DIR}/src/Effects/Texture/Image
 
-    $(PROJECT_SOURCE_DIR)/dependencies/stb/stb_image
-    $(PROJECT_SOURCE_DIR)/dependencies/gifdec
+    ${PROJECT_SOURCE_DIR}/dependencies/stb/stb_image
+    ${PROJECT_SOURCE_DIR}/dependencies/gifdec
 
 )
 
 # Link libraries
-target_link_libraries(camShit
+target_link_libraries(camShit PRIVATE
     ${SDL2_LIBRARIES}
+    ${OpenCV_LIBS}
+    opencv_imgproc
+    opencv_objdetect
+    opencv_dnn
+    opencv_flann
 )

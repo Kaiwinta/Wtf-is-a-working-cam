@@ -11,16 +11,16 @@
 #include "ScanlineTearConfig.hpp"
 
 namespace camshit::effects::random::scanlineTear {
-    class ScanlineTear : public AEffect {
-    public:
-        ScanlineTear() = default;
-        explicit ScanlineTear(const std::string& params)
-            : AEffect(params), _config(params) {}
-        ~ScanlineTear() override = default;
+class ScanlineTear : public AEffect {
+   public:
+    ScanlineTear() = default;
+    explicit ScanlineTear(const std::string& params)
+        : AEffect(params), _config(params) {}
+    ~ScanlineTear() override = default;
 
-        void applyEffect(unsigned char* frame_data, size_t height, size_t width) override;
+    void applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) override;
 
-    private:
-        ScanlineTearConfig _config;
-    };
-}
+   private:
+    ScanlineTearConfig _config;
+};
+}  // namespace camshit::effects::random::scanlineTear

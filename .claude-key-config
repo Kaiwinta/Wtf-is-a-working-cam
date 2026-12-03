@@ -50,5 +50,11 @@ O | Reverse | horizontal runFreq:"60"
 O | SquareSplit | width:"10" height:"5" runFreq:"60"
 
 # G — horizontal tears with RGB channel separation
-G | ScanlineTear | bandHeight:"5" maxOffset:"90" intensity:"85" rgbOffset:"5" runFreq:"30"
-G | ScanlineTear | bandHeight:"3" maxOffset:"180" intensity:"85" rgbOffset:"150" runFreq:"20"
+G | ScanlineTear | bandHeight:"5" maxOffset:"90" intensity:"85" rgbOffset:"5" runFreq:"30" effectWidth:"250" effectX:"150" effectY:"267" effectHeight:"75"
+G | ScanlineTear | bandHeight:"3" maxOffset:"180" intensity:"85" rgbOffset:"5" runFreq:"100" effectPart:"face"
+G | ScanlineTear | bandHeight:"3" maxOffset:"180" intensity:"85" rgbOffset:"5" runFreq:"100" effectPart:"!face"
+G | Reverse | vertical effectPart:"face"
+
+# B - Face border
+B | Border | effectPart:"face" green:"255" thickness:"2" runFreq:"50"
+B | Border | effectPart:"face" red:"255" thickness:"2" runFreq:"10"

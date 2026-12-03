@@ -12,12 +12,12 @@
 
 namespace camshit::effects::reverse::vertical {
 
-    class Vertical : public AEffect {
-        public:
-            Vertical() = default;
-            Vertical(VerticalConfig config) : AEffect(config) {}
-            ~Vertical() override = default;
+class Vertical : public AEffect {
+   public:
+    Vertical() = default;
+    Vertical(VerticalConfig config) : AEffect(config) {}
+    ~Vertical() override = default;
 
-            void applyEffect(unsigned char* frame_data, size_t height, size_t width) override;
-    };
-}
+    void applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) override;
+};
+}  // namespace camshit::effects::reverse::vertical

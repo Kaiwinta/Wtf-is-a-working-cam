@@ -5,8 +5,12 @@
       "label": "maketask",
       "type": "shell",
       "command": "make",
-      "args": ["re"],
-      "problemMatcher": ["$gcc"],
+      "args": [
+        "re"
+      ],
+      "problemMatcher": [
+        "$gcc"
+      ],
       "group": {
         "kind": "build",
         "isDefault": true
@@ -16,7 +20,9 @@
       "label": "runCamShit",
       "type": "shell",
       "command": "./camShit",
-      "dependsOn": ["maketask"],
+      "dependsOn": [
+        "maketask"
+      ],
       "group": "build"
     }
   ]
