@@ -14,9 +14,9 @@ namespace camshit::effects::random::squareSplit {
 
     class SquareSplit : public AEffect {
         public:
-            SquareSplit(SquareSplitConfig config) : AEffect(), _config(config) {}
+            SquareSplit(SquareSplitConfig config) : AEffect(config), _config(config) {}
             SquareSplit(unsigned int width, unsigned int height) : AEffect(), _config(SquareSplitConfig(width, height)) {}
-            SquareSplit(std::string params) : AEffect(), _config(params) {}
+            SquareSplit(std::string params) : AEffect(params), _config(params) {}
             ~SquareSplit() override = default;
 
             void applyEffect(unsigned char* frame_data, size_t height, size_t width) override;

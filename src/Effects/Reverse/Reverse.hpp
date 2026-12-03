@@ -16,7 +16,7 @@
 namespace camshit::effects::reverse {
     class Reverse : public AEffect {
         public:
-            Reverse(ReverseConfig config) : AEffect(), _config(config), horizontal_effect(), vertical_effect() {}
+            Reverse(ReverseConfig config) : AEffect(config), _config(config), horizontal_effect(horizontal::HorizontalConfig(config)), vertical_effect(vertical::VerticalConfig(config)) {}
             ~Reverse() = default;
 
             void applyEffect(unsigned char* frame_data, size_t height, size_t width);

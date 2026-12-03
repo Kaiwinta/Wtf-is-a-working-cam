@@ -23,6 +23,8 @@
 #include "FlyEffect.hpp"
 #include "MiddleDuplication.hpp"
 #include "SquareSplit.hpp"
+#include "ScanlineTear.hpp"
+#include "Reverse.hpp"
 #include "Image.hpp"
 
 namespace camshit::parser {
@@ -93,10 +95,12 @@ namespace camshit::parser {
                 {"ColorScales", [](const std::string& data) { return std::make_shared<camshit::effects::color_scales::ColorScales>(data); }},
                 {"Disco", [](const std::string&) { return std::make_shared<camshit::effects::color_scales::ColorScales>(125, 125 ,125, true); }},
                 {"MiddleDuplication", [](const std::string& data) { return std::make_shared<camshit::effects::random::middleDuplication::MiddleDuplication>(data); }},
-                {"Vertical", [](const std::string& data) { return std::make_shared<camshit::effects::reverse::vertical::Vertical>(); }},
-                {"Horizontal", [](const std::string& data) { return std::make_shared<camshit::effects::reverse::horizontal::Horizontal>(); }},
+                {"Vertical", [](const std::string& data) { return std::make_shared<camshit::effects::reverse::vertical::Vertical>(data); }},
+                {"Reverse", [](const std::string& data) { return std::make_shared<camshit::effects::reverse::Reverse>(data); }},
+                {"Horizontal", [](const std::string& data) { return std::make_shared<camshit::effects::reverse::horizontal::Horizontal>(data); }},
                 {"FlyEffect", [](const std::string& data) { return std::make_shared<camshit::effects::random::flyEffect::FlyEffect>(data); }},
                 {"SquareSplit", [](const std::string& data) { return std::make_shared<camshit::effects::random::squareSplit::SquareSplit>(data); }},
+                {"ScanlineTear", [](const std::string& data) { return std::make_shared<camshit::effects::random::scanlineTear::ScanlineTear>(data); }},
                 {"Image", [](const std::string& data) { return std::make_shared<camshit::effects::texture::image::Image>(data); }},
                 {"Test", [](const std::string& data) { return std::make_shared<camshit::effects::random::test::Test>(); }}
             };

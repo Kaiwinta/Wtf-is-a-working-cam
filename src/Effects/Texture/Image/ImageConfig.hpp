@@ -12,13 +12,14 @@
 #include <iostream>
 
 #include "ParamUtils.hpp"
+#include "AEffectConfig.hpp"
 
 namespace camshit::effects::texture::image {
-    class ImageConfig {
+    class ImageConfig : public AEffectConfig {
     public:
         ImageConfig(int xOffset, int yOffset, std::string path)
             : xOffset(xOffset), yOffset(yOffset), path(path) {}
-        ImageConfig(std::string params) {
+        ImageConfig(std::string params) : AEffectConfig(params) {
             xOffset = parser::utils::ParamUtils::getParamValueOrDefault<int>(params, "x", 0, [](const std::string& str) {
                 return std::stoi(str);
             });

@@ -2,6 +2,10 @@
 
 This repository main goal is to create a virtual camera where you can apply many effects to use it on teams or discord
 
+Installation
+
+`sudo pacman -S v4l2loopback-dkms linux-headers v4l2loopback-utils v4l-utils`
+
 In order to setup the Virtual Camera you need to run this command
 
 `sudo modprobe v4l2loopback devices=1 video_nr=2 card_label="VirtualCam" exclusive_caps=1`

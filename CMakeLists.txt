@@ -32,6 +32,7 @@ set(SOURCES
     src/Effects/Random/MiddleDuplication/MiddleDuplication.cpp
     src/Effects/Random/SquareSplit/SquareSplit.cpp
     src/Effects/Random/FlyEffect/FlyEffect.cpp
+    src/Effects/Random/ScanlineTear/ScanlineTear.cpp
     src/Effects/Random/Tests/Test.cpp
 
     src/Effects/Reverse/Reverse.cpp
@@ -63,6 +64,7 @@ target_include_directories(camShit PRIVATE
     ${PROJECT_SOURCE_DIR}/src/Effects/Random/MiddleDuplication
     ${PROJECT_SOURCE_DIR}/src/Effects/Random/SquareSplit
     ${PROJECT_SOURCE_DIR}/src/Effects/Random/FlyEffect
+    ${PROJECT_SOURCE_DIR}/src/Effects/Random/ScanlineTear
     ${PROJECT_SOURCE_DIR}/src/Effects/Random/Tests
     ${PROJECT_SOURCE_DIR}/src/Effects/ColorScales
     ${PROJECT_SOURCE_DIR}/src/Effects/Reverse/Vertical
