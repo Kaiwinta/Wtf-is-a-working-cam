@@ -16,7 +16,7 @@ namespace camshit::effects::random::test {
             Test();
             ~Test() override = default;
 
-            void applyEffect(unsigned char* frame_data, size_t height, size_t width) override;
+            void applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) override;
         private:
             const std::string path = "test.png";
             int channels = 0;

@@ -9,7 +9,7 @@
 #include <cstring>
 
 namespace camshit::effects::reverse::vertical {
-    void Vertical::applyEffect(unsigned char* frame_data, size_t height, size_t width) {
+    void Vertical::applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) {
         size_t row_size = width * 3;
         unsigned char* temp_row = new unsigned char[row_size];
 

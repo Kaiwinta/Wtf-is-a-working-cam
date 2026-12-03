@@ -11,7 +11,7 @@
 #include <algorithm>
 
 namespace camshit::effects::reverse::horizontal {
-    void Horizontal::applyEffect(unsigned char* frame_data, size_t height, size_t width) {
+    void Horizontal::applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) {
         for (size_t i = 0; i < height; i++) {
             for (size_t j = 0; j < width / 2; j++) {
                 size_t left_index = (i * width + j) * 3;

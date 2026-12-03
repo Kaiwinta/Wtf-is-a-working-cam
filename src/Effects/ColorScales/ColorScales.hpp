@@ -19,7 +19,7 @@ namespace camshit::effects::color_scales {
             ColorScales(std::string params) : AEffect(params), _config(params) {}
             ~ColorScales() = default;
 
-            void applyEffect(unsigned char* frame_data, size_t height, size_t width);
+            void applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) override;
         private:
             ColorScalesConfig _config;
     };

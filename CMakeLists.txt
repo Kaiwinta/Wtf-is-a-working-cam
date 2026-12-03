@@ -13,6 +13,7 @@ set(CMAKE_BUILD_TYPE Release)
 # Find SDL2
 find_package(SDL2 REQUIRED)
 include_directories(${SDL2_INCLUDE_DIRS})
+find_package(OpenCV REQUIRED COMPONENTS core)
 
 
 # Source files
@@ -59,6 +60,7 @@ target_include_directories(camShit PRIVATE
     ${PROJECT_SOURCE_DIR}/src/Display
     ${PROJECT_SOURCE_DIR}/src/Enum
     ${PROJECT_SOURCE_DIR}/src/Effects
+    ${OpenCV_INCLUDE_DIRS}
     ${PROJECT_SOURCE_DIR}/src/Effects/Reverse
     ${PROJECT_SOURCE_DIR}/src/Effects/Random
     ${PROJECT_SOURCE_DIR}/src/Effects/Random/MiddleDuplication
@@ -79,4 +81,5 @@ target_include_directories(camShit PRIVATE
 # Link libraries
 target_link_libraries(camShit
     ${SDL2_LIBRARIES}
+    ${OpenCV_LIBS}
 )

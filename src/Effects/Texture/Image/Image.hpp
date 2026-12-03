@@ -24,7 +24,7 @@ namespace camshit::effects::texture::image{
             Image(const std::string& params) : AEffect(params), _config(params) {buildEffect();}
             ~Image() override = default;
 
-            void applyEffect(unsigned char* frame_data, size_t height, size_t width) override;
+            void applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) override;
         private:
             void buildEffect();
             void loadImage();

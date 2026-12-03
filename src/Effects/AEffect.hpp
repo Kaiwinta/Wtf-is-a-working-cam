@@ -11,9 +11,12 @@
 #include "EnumPlan.hpp"
 #include "AEffectConfig.hpp"
 
-#include <vector>
 #include <string>
 #include <iostream>
+#include <opencv2/core.hpp>
+#include <algorithm>
+#include <limits>
+#include <stdexcept>
 
 namespace camshit::effects {
 
@@ -32,11 +35,30 @@ namespace camshit::effects {
                 return false;
             }
             int randomValue = rand() % 100;
-            return randomValue > (100 - _runFreq);
+            return randomValue < _runFreq;
         }
-        virtual void applyEffect(unsigned char* frame_data, size_t height, size_t width) override = 0;
+        void applyEffect(unsigned char* frame_data, size_t height, size_t width) final override {
+            if (!frame_data || height == 0 || width == 0)
+                return;
+            if (height > static_cast<size_t>(std::numeric_limits<int>::max())
+                || width > static_cast<size_t>(std::numeric_limits<int>::max()))
+                throw std::length_error("Frame dimensions exceed OpenCV's supported range");
+
+            const int frameHeight = static_cast<int>(height);
+            const int frameWidth = static_cast<int>(width);
+            const int partHeight = std::min(frameHeight, _config.getEffectHeight());
+            const int partWidth = std::min(frameWidth, _config.getEffectWidth());
+
+            const cv::Rect part(_config.getEffectX(), _config.getEffectY(), partWidth, partHeight);
+            cv::Mat frame(frameHeight, frameWidth, CV_8UC3, frame_data);
+            cv::Mat region = frame(part).clone();
+
+            applyEffectToRegion(region.data, static_cast<size_t>(region.rows), static_cast<size_t>(region.cols));
+            region.copyTo(frame(part));
+        }
         virtual void toggle() override { _isActive = !_isActive; }
     protected:
+        virtual void applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) = 0;
         bool _isActive = false;
         AEffectConfig _config;
         int _runFreq = 100;     // % of frames to run the effect on 100 = every frame, 50 = half the frames, 0 = never

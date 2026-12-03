@@ -19,7 +19,7 @@ namespace camshit::effects::random::flyEffect {
             FlyEffect(FlyEffectConfig config) : AEffect(), _config(config) {}
             ~FlyEffect() override = default;
 
-            void applyEffect(unsigned char* frame_data, size_t height, size_t width) override;
+            void applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) override;
         
         private:
             FlyEffectConfig _config;

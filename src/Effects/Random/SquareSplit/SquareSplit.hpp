@@ -19,7 +19,7 @@ namespace camshit::effects::random::squareSplit {
             SquareSplit(std::string params) : AEffect(params), _config(params) {}
             ~SquareSplit() override = default;
 
-            void applyEffect(unsigned char* frame_data, size_t height, size_t width) override;
+            void applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) override;
         private:
             SquareSplitConfig _config;
             size_t _rectWidth = 0;

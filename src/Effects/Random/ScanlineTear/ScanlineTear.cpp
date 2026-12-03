@@ -13,7 +13,7 @@
 #include <vector>
 
 namespace camshit::effects::random::scanlineTear {
-    void ScanlineTear::applyEffect(unsigned char* frame_data, size_t height, size_t width) {
+    void ScanlineTear::applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) {
         if (!frame_data || height == 0 || width == 0 || _config.intensity == 0)
             return;
 

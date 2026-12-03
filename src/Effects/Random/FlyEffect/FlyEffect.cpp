@@ -11,7 +11,7 @@
 #include <algorithm>
 
 namespace camshit::effects::random::flyEffect {
-    void FlyEffect::applyEffect(unsigned char* frame_data, size_t height, size_t width) {
+    void FlyEffect::applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) {
         for (size_t i = 0; i < height; i++) {
             for (size_t j = 0; j < width; j++) {
                 if (_config.frequency != 0 && rand() % _config.frequency != 0)

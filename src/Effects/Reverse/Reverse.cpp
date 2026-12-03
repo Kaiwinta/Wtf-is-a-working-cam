@@ -10,7 +10,7 @@
 #include "Vertical.hpp"
 
 namespace camshit::effects::reverse {
-    void Reverse::applyEffect(unsigned char* frame_data, size_t height, size_t width) {
+    void Reverse::applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) {
         switch(_config.plan) {
             case camEnum::EnumPlan::HORIZONTAL:
                 horizontal_effect.applyEffect(frame_data, height, width);

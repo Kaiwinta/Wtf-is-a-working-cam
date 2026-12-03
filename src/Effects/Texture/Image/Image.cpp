@@ -77,7 +77,7 @@ namespace camshit::effects::texture::image {
         loaded = true;
     }
 
-    void Image::applyEffect(unsigned char* frame_data, size_t height, size_t width) {
+    void Image::applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) {
         if (isGif) {
             applyEffectGif(frame_data, height, width);
         } else {

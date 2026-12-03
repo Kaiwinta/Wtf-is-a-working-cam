@@ -34,7 +34,7 @@ namespace camshit::effects::random::test {
         // loaded = true;
     }
 
-    void Test::applyEffect(unsigned char* frame_data, size_t height, size_t width) {
+    void Test::applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) {
         // if (!loaded || !frame_data)
         //     return;
 

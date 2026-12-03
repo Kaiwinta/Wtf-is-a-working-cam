@@ -18,6 +18,6 @@ namespace camshit::effects::reverse::vertical {
             Vertical(VerticalConfig config) : AEffect(config) {}
             ~Vertical() override = default;
 
-            void applyEffect(unsigned char* frame_data, size_t height, size_t width) override;
+            void applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) override;
     };
 }

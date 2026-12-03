@@ -19,7 +19,7 @@ namespace camshit::effects::reverse {
             Reverse(ReverseConfig config) : AEffect(config), _config(config), horizontal_effect(horizontal::HorizontalConfig(config)), vertical_effect(vertical::VerticalConfig(config)) {}
             ~Reverse() = default;
 
-            void applyEffect(unsigned char* frame_data, size_t height, size_t width);
+            void applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) override;
             void applyVerticalEffect(unsigned char* frame_data, size_t height, size_t width);
             void applyHorizontalEffect(unsigned char* frame_data, size_t height, size_t width);
         private:

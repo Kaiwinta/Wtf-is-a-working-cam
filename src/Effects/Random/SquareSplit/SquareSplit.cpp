@@ -12,7 +12,7 @@
 #include <iostream>
 
 namespace camshit::effects::random::squareSplit {
-    void SquareSplit::applyEffect(unsigned char* frame_data, size_t height, size_t width) {
+    void SquareSplit::applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) {
         while (width % _config.nbWidthRectangles != 0) {
             _config.nbWidthRectangles--;
         }

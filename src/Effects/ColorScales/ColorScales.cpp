@@ -9,7 +9,7 @@
 #include <cstdlib>
 
 namespace camshit::effects::color_scales {
-    void ColorScales::applyEffect(unsigned char* frame_data, size_t height, size_t width) {
+    void ColorScales::applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) {
         if (_config.disco) {
             _config.blue = rand() % 256;
             _config.green = rand() % 256;
