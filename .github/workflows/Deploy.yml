@@ -20,7 +20,7 @@ jobs:
 
       - name: Mark Repository as Safe
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-    
+
       - name: Install Dependencies
         run: |
           sudo apt-get update
