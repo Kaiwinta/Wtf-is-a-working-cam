@@ -29,20 +29,18 @@ set(SOURCES
     src/Display/Sdl2.cpp
 
     src/Effects/AEffect.cpp
-
     src/Effects/ColorScales/ColorScales.cpp
-
     src/Effects/Random/MiddleDuplication/MiddleDuplication.cpp
     src/Effects/Random/SquareSplit/SquareSplit.cpp
     src/Effects/Random/FlyEffect/FlyEffect.cpp
     src/Effects/Random/ScanlineTear/ScanlineTear.cpp
     src/Effects/Random/Tests/Test.cpp
-
     src/Effects/Reverse/Reverse.cpp
     src/Effects/Reverse/Vertical/Vertical.cpp
     src/Effects/Reverse/Horizontal/Horizontal.cpp
-
     src/Effects/Texture/Image/Image.cpp
+
+    src/Tracker/FaceTracker.cpp
 
     dependencies/gifdec/gifdec.c
 )
@@ -81,7 +79,11 @@ target_include_directories(camShit PRIVATE
 )
 
 # Link libraries
-target_link_libraries(camShit
+target_link_libraries(camShit PRIVATE
     ${SDL2_LIBRARIES}
     ${OpenCV_LIBS}
+    opencv_imgproc
+    opencv_objdetect
+    opencv_dnn
+    opencv_flann
 )

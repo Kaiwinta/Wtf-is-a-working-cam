@@ -10,6 +10,7 @@
 namespace camshit::camEnum {
 enum class EnumPart {
     FACE,
+    REVERSE_FACE,
     BACKGROUND,
     NONE
 };

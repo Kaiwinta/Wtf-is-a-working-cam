@@ -40,6 +40,8 @@ class AEffectConfig : public IEffectConfig {
 
         if (partParam == "face" || partParam == "FACE") {
             _part = camEnum::EnumPart::FACE;
+        } else if (partParam == "!face" || partParam == "!FACE") {
+            _part = camEnum::EnumPart::REVERSE_FACE;
         } else if (partParam == "BACKGROUND" || partParam == "background") {
             _part = camEnum::EnumPart::BACKGROUND;
         } else {

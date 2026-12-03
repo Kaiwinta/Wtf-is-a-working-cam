@@ -17,6 +17,8 @@
 #include "AEffectConfig.hpp"
 #include "EnumPlan.hpp"
 #include "IEffect.hpp"
+#include "Tracker/FaceTracker.hpp"
+#include "Tracker/ITracker.hpp"
 
 namespace camshit::effects {
 
@@ -35,6 +37,8 @@ class AEffect : public IEffect {
     virtual void toggle() override { _isActive = !_isActive; }
 
    protected:
+    virtual void computeAndApplyEffectToRegion(unsigned char* frame_data, size_t height, size_t width);
+    virtual void computeAndApplyEffectToBodyRegion(unsigned char* frame_data, size_t height, size_t width);
     virtual void applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) = 0;
     bool _isActive = false;
     AEffectConfig _config;
