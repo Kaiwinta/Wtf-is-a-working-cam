@@ -44,15 +44,22 @@ namespace camshit::effects {
                 || width > static_cast<size_t>(std::numeric_limits<int>::max()))
                 throw std::length_error("Frame dimensions exceed OpenCV's supported range");
 
+            // Camera frame
             const int frameHeight = static_cast<int>(height);
             const int frameWidth = static_cast<int>(width);
-            const int partHeight = std::min(frameHeight, _config.getEffectHeight());
-            const int partWidth = std::min(frameWidth, _config.getEffectWidth());
+            // Effect region
+            const int effectHeight = _config.getEffectHeight();
+            const int effectWidth = _config.getEffectWidth();
+            // Calculate the region to apply the effect
+            const int partHeight = effectHeight > 0 ? std::min(frameHeight, effectHeight) : frameHeight;
+            const int partWidth = effectWidth > 0 ? std::min(frameWidth, effectWidth) : frameWidth;
 
+            // Cut the region from the frame
             const cv::Rect part(_config.getEffectX(), _config.getEffectY(), partWidth, partHeight);
             cv::Mat frame(frameHeight, frameWidth, CV_8UC3, frame_data);
             cv::Mat region = frame(part).clone();
 
+            // Apply the effect to the region
             applyEffectToRegion(region.data, static_cast<size_t>(region.rows), static_cast<size_t>(region.cols));
             region.copyTo(frame(part));
         }
