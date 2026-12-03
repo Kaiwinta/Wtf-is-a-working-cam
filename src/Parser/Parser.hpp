@@ -17,6 +17,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "Border.hpp"
 #include "ColorScales.hpp"
 #include "FlyEffect.hpp"
 #include "Horizontal.hpp"
@@ -102,6 +103,7 @@ class Parser {
         {"SquareSplit", [](const std::string& data) { return std::make_shared<camshit::effects::random::squareSplit::SquareSplit>(data); }},
         {"ScanlineTear", [](const std::string& data) { return std::make_shared<camshit::effects::random::scanlineTear::ScanlineTear>(data); }},
         {"Image", [](const std::string& data) { return std::make_shared<camshit::effects::texture::image::Image>(data); }},
+        {"Border", [](const std::string& data) { return std::make_shared<camshit::effects::border::Border>(data); }},
         {"Test", [](const std::string& data) { return std::make_shared<camshit::effects::random::test::Test>(); }}};
 
     std::unordered_map<SDL_Keycode, size_t> _keyEffectMap;
