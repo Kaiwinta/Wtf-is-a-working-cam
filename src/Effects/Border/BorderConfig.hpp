@@ -7,28 +7,19 @@
 
 #pragma once
 #include <algorithm>
-#include <iostream>
+#include <nlohmann/json.hpp>
 #include <string>
 
 #include "AEffectConfig.hpp"
-#include "ParamUtils.hpp"
 
 namespace camshit::effects::border {
 class BorderConfig : public AEffectConfig {
    public:
-    BorderConfig(std::string params) : AEffectConfig(params) {
-        red = parser::utils::ParamUtils::getParamValueOrDefault<int>(params, "red", 0, [](const std::string& str) {
-            return std::stoi(str);
-        });
-        green = parser::utils::ParamUtils::getParamValueOrDefault<int>(params, "green", 0, [](const std::string& str) {
-            return std::stoi(str);
-        });
-        blue = parser::utils::ParamUtils::getParamValueOrDefault<int>(params, "blue", 0, [](const std::string& str) {
-            return std::stoi(str);
-        });
-        thickness = parser::utils::ParamUtils::getParamValueOrDefault<int>(params, "thickness", 5, [](const std::string& str) {
-            return std::stoi(str);
-        });
+    BorderConfig(const nlohmann::json& settings) : AEffectConfig(settings) {
+        red = settings.value("red", 0);
+        green = settings.value("green", 0);
+        blue = settings.value("blue", 0);
+        thickness = settings.value("thickness", 5);
         blue = std::clamp(blue, 0, 255);
         green = std::clamp(green, 0, 255);
         red = std::clamp(red, 0, 255);

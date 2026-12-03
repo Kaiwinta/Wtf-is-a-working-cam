@@ -14,8 +14,7 @@ namespace camshit::effects::random::flyEffect {
 
 class FlyEffect : public AEffect {
    public:
-    FlyEffect(unsigned int frequency) : AEffect(), _config(frequency) {}
-    FlyEffect(std::string params) : AEffect(), _config(params) {}
+    FlyEffect(const nlohmann::json& settings) : AEffect(settings), _config(settings) {}
     FlyEffect(FlyEffectConfig config) : AEffect(), _config(config) {}
     ~FlyEffect() override = default;
 

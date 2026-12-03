@@ -8,35 +8,22 @@
 #pragma once
 
 #include <cstddef>
+#include <nlohmann/json.hpp>
 
 #include "EnumPart.hpp"
 #include "IEffectConfig.hpp"
-#include "ParamUtils.hpp"
 
 namespace camshit::effects {
 class AEffectConfig : public IEffectConfig {
    public:
     AEffectConfig(int runFreq = 100) : _runFreq(runFreq) {}
-    AEffectConfig(const std::string& params) {
-        _runFreq = parser::utils::ParamUtils::getParamValueOrDefault<int>(params, "runFreq", 100, [](const std::string& str) {
-            return std::stoi(str);
-        });
-        _effectHeight = parser::utils::ParamUtils::getParamValueOrDefault<int>(params, "effectHeight", -1, [](const std::string& str) {
-            return std::stoi(str);
-        });
-        _effectWidth = parser::utils::ParamUtils::getParamValueOrDefault<int>(params, "effectWidth", -1, [](const std::string& str) {
-            return std::stoi(str);
-        });
-        _effectX = parser::utils::ParamUtils::getParamValueOrDefault<int>(params, "effectX", 0, [](const std::string& str) {
-            return std::stoi(str);
-        });
-        _effectY = parser::utils::ParamUtils::getParamValueOrDefault<int>(params, "effectY", 0, [](const std::string& str) {
-            return std::stoi(str);
-        });
-
-        std::string partParam = parser::utils::ParamUtils::getParamValueOrDefault<std::string>(params, "effectPart", "", [](const std::string& str) {
-            return str;
-        });
+    AEffectConfig(const nlohmann::json& settings) {
+        _runFreq = settings.value("runFreq", 100);
+        _effectHeight = settings.value("effectHeight", -1);
+        _effectWidth = settings.value("effectWidth", -1);
+        _effectX = settings.value("effectX", 0);
+        _effectY = settings.value("effectY", 0);
+        const std::string partParam = settings.value("effectPart", std::string{});
 
         if (partParam == "face" || partParam == "FACE") {
             _part = camEnum::EnumPart::FACE;

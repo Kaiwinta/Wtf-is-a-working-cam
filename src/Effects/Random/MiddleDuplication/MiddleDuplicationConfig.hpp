@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include <nlohmann/json.hpp>
 #include <string>
 
 #include "AEffectConfig.hpp"
@@ -16,13 +17,10 @@ class MiddleDuplicationConfig : public AEffectConfig {
    public:
     MiddleDuplicationConfig(bool switchRed, bool switchGreen, bool switchBlue)
         : switchRed(switchRed), switchGreen(switchGreen), switchBlue(switchBlue) {}
-    MiddleDuplicationConfig(std::string params) : AEffectConfig(params) {
-        if (params.find("red") != std::string::npos)
-            switchRed = true;
-        if (params.find("green") != std::string::npos)
-            switchGreen = true;
-        if (params.find("blue") != std::string::npos)
-            switchBlue = true;
+    MiddleDuplicationConfig(const nlohmann::json& settings) : AEffectConfig(settings) {
+        switchRed = settings.value("red", false);
+        switchGreen = settings.value("green", false);
+        switchBlue = settings.value("blue", false);
     }
     ~MiddleDuplicationConfig() = default;
 

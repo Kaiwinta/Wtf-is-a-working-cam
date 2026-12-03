@@ -7,67 +7,70 @@
 
 #include "Parser.hpp"
 
-#include <algorithm>
+#include <fstream>
 #include <iostream>
+#include <stdexcept>
 
 namespace camshit::parser {
-Parser::Parser(const std::string& configFilePath) : _configFilePath(configFilePath) {
-    _file = fopen(_configFilePath.c_str(), "r");
-    if (!_file) {
-        std::cerr << "Failed to open config file: " << _configFilePath << std::endl;
-        return;
-    }
-}
+Parser::Parser(const std::string& configFilePath) : _configFilePath(configFilePath) {}
 
 void Parser::parse() {
-    char line[256];
+    std::ifstream configFile(_configFilePath);
+    if (!configFile) {
+        throw std::runtime_error("Failed to open config file: " + _configFilePath);
+    }
 
-    while (fgets(line, sizeof(line), _file)) {
-        std::string strLine(line);
-        strLine = cleanLine(strLine);
-        strLine = cleanSpaces(strLine);
-        strLine = strLine.substr(0, strLine.find('#'));
+    nlohmann::json config;
+    try {
+        configFile >> config;
+    } catch (const nlohmann::json::exception& error) {
+        throw std::runtime_error("Failed to parse JSON config file '" + _configFilePath + "': " + error.what());
+    }
+    if (!config.is_array()) {
+        throw std::runtime_error("Config file must contain an array of key bindings: " + _configFilePath);
+    }
 
-        size_t pos = strLine.find('|');
-        if (pos != std::string::npos) {
-            size_t pos2 = strLine.find('|', pos + 1);
-            std::string key = strLine.substr(0, pos);
-            std::string value = strLine.substr(pos + 1, pos2 - pos - 1);
-            std::string params = pos2 != std::string::npos ? strLine.substr(pos2 + 1) : "";
+    _effects.clear();
+    _keyEffectMap.clear();
+    for (const auto& binding : config) {
+        if (!binding.is_object() || !binding.contains("key") || !binding["key"].is_string()) {
+            throw std::runtime_error("Each key binding must be an object with a string 'key'.");
+        }
+        const std::string key = binding["key"].get<std::string>();
+        const auto keyIt = eventMap.find(key);
+        if (keyIt == eventMap.end()) {
+            throw std::runtime_error("Invalid key in config file: " + key);
+        }
+        if (!binding.contains("effects") || !binding["effects"].is_array()) {
+            throw std::runtime_error("The 'effects' value for key '" + key + "' must be an array.");
+        }
 
-            auto effectIt = effectMap.find(value);
+        for (const auto& effect : binding["effects"]) {
+            if (!effect.is_object() || !effect.contains("name") || !effect["name"].is_string()) {
+                throw std::runtime_error("Each effect for key '" + key + "' must have a string 'name'.");
+            }
+            const std::string name = effect["name"].get<std::string>();
+            const auto effectIt = effectMap.find(name);
             if (effectIt == effectMap.end()) {
-                std::cerr << "Warning: Effect " << value << " is not a valid effect." << std::endl;
-                continue;
+                throw std::runtime_error("Invalid effect in config file: " + name);
             }
-            auto keyIt = eventMap.find(key);
-            if (keyIt == eventMap.end()) {
-                std::cerr << "Warning: Key " << key << " is not a valid event." << std::endl;
-                continue;
+            const nlohmann::json settings = effect.value("settings", nlohmann::json::object());
+            if (!settings.is_object()) {
+                throw std::runtime_error("The 'settings' value for effect '" + name + "' must be an object.");
             }
-            addEffect(effectIt->second, keyIt->second, params);
+            addEffect(effectIt->second, keyIt->second, settings);
         }
     }
 }
 
-void Parser::addEffect(std::function<std::shared_ptr<camshit::effects::IEffect>(const std::string&)> createEffect, const SDL_Keycode keyCode, const std::string& params) {
+void Parser::addEffect(const std::function<std::shared_ptr<camshit::effects::IEffect>(const nlohmann::json&)>& createEffect, SDL_Keycode keyCode, const nlohmann::json& settings) {
     auto keyEffectIt = _keyEffectMap.find(keyCode);
     if (keyEffectIt == _keyEffectMap.end()) {
-        _effects.push_back(std::vector<std::shared_ptr<camshit::effects::IEffect>>());
-        _effects.back().push_back(createEffect(params));
+        _effects.emplace_back();
+        _effects.back().push_back(createEffect(settings));
         _keyEffectMap[keyCode] = _effects.size() - 1;
     } else {
-        _effects[keyEffectIt->second].push_back(createEffect(params));
+        _effects[keyEffectIt->second].push_back(createEffect(settings));
     }
-}
-
-std::string Parser::cleanLine(std::string line) {
-    line.erase(std::remove(line.begin(), line.end(), '\n'), line.end());
-    return line;
-}
-
-std::string Parser::cleanSpaces(std::string line) {
-    line.erase(std::remove(line.begin(), line.end(), ' '), line.end());
-    return line;
 }
 }  // namespace camshit::parser

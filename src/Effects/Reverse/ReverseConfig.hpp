@@ -6,6 +6,7 @@
 */
 
 #pragma once
+#include <nlohmann/json.hpp>
 #include <string>
 
 #include "AEffectConfig.hpp"
@@ -14,10 +15,11 @@
 namespace camshit::effects::reverse {
 class ReverseConfig : public AEffectConfig {
    public:
-    ReverseConfig(std::string params) : AEffectConfig(params) {
-        if (params.find("horizontal") != std::string::npos)
+    ReverseConfig(const nlohmann::json& settings) : AEffectConfig(settings) {
+        const std::string direction = settings.value("direction", std::string{});
+        if (direction == "horizontal")
             plan = camEnum::EnumPlan::HORIZONTAL;
-        else if (params.find("vertical") != std::string::npos)
+        else if (direction == "vertical")
             plan = camEnum::EnumPlan::VERTICAL;
         else
             plan = camEnum::EnumPlan::NONE;

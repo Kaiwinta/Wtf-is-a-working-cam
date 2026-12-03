@@ -14,8 +14,8 @@ namespace camshit::effects::random::scanlineTear {
 class ScanlineTear : public AEffect {
    public:
     ScanlineTear() = default;
-    explicit ScanlineTear(const std::string& params)
-        : AEffect(params), _config(params) {}
+    ScanlineTear(const nlohmann::json& settings)
+        : AEffect(settings), _config(settings) {}
     ~ScanlineTear() override = default;
 
     void applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) override;

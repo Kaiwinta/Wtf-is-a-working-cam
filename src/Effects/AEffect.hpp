@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <iostream>
 #include <limits>
+#include <nlohmann/json.hpp>
 #include <opencv2/core.hpp>
 #include <stdexcept>
 #include <string>
@@ -28,8 +29,8 @@ class AEffect : public IEffect {
         : _isActive(false), _config(AEffectConfig()), _runFreq(_config.getRunFreq()) {}
     AEffect(const AEffectConfig& config)
         : _isActive(false), _config(config), _runFreq(_config.getRunFreq()) {}
-    AEffect(const std::string& params)
-        : _isActive(false), _config(AEffectConfig(params)), _runFreq(_config.getRunFreq()) {}
+    AEffect(const nlohmann::json& settings)
+        : _isActive(false), _config(AEffectConfig(settings)), _runFreq(_config.getRunFreq()) {}
     virtual ~AEffect() = default;
     virtual bool isActive() const override { return _isActive; }
     virtual bool shouldRunEffect() override;

@@ -1,0 +1,330 @@
+[
+  {
+    "key": "Q",
+    "effects": [
+      {
+        "name": "Disco",
+        "settings": {
+          "runFreq": 25
+        }
+      },
+      {
+        "name": "Horizontal",
+        "settings": {}
+      }
+    ]
+  },
+  {
+    "key": "W",
+    "effects": [
+      {
+        "name": "ColorScales",
+        "settings": {
+          "red": 255,
+          "green": 25,
+          "blue": 200,
+          "runFreq": 80
+        }
+      },
+      {
+        "name": "MiddleDuplication",
+        "settings": {
+          "red": true,
+          "blue": true,
+          "runFreq": 60
+        }
+      },
+      {
+        "name": "FlyEffect",
+        "settings": {
+          "frequency": 8,
+          "runFreq": 45
+        }
+      },
+      {
+        "name": "Reverse",
+        "settings": {
+          "vertical": true,
+          "runFreq": 50
+        }
+      }
+    ]
+  },
+  {
+    "key": "E",
+    "effects": [
+      {
+        "name": "GrayScales",
+        "settings": {}
+      },
+      {
+        "name": "SquareSplit",
+        "settings": {
+          "width": 32,
+          "height": 18,
+          "runFreq": 45
+        }
+      },
+      {
+        "name": "MiddleDuplication",
+        "settings": {
+          "red": true,
+          "green": true,
+          "blue": true,
+          "runFreq": 70
+        }
+      },
+      {
+        "name": "FlyEffect",
+        "settings": {
+          "frequency": 3,
+          "runFreq": 35
+        }
+      }
+    ]
+  },
+  {
+    "key": "R",
+    "effects": [
+      {
+        "name": "Image",
+        "settings": {
+          "path": "./test.gif",
+          "x": 150,
+          "y": 100,
+          "frameDelay": 2
+        }
+      },
+      {
+        "name": "Disco",
+        "settings": {}
+      },
+      {
+        "name": "Reverse",
+        "settings": {
+          "vertical": true,
+          "runFreq": 50
+        }
+      }
+    ]
+  },
+  {
+    "key": "T",
+    "effects": [
+      {
+        "name": "Image",
+        "settings": {
+          "path": "./test.png",
+          "x": 300,
+          "y": 150
+        }
+      },
+      {
+        "name": "ColorScales",
+        "settings": {
+          "red": 30,
+          "green": 220,
+          "blue": 255,
+          "runFreq": 65
+        }
+      }
+    ]
+  },
+  {
+    "key": "Y",
+    "effects": [
+      {
+        "name": "SquareSplit",
+        "settings": {
+          "width": 8,
+          "height": 6,
+          "runFreq": 80
+        }
+      },
+      {
+        "name": "SquareSplit",
+        "settings": {
+          "width": 20,
+          "height": 12,
+          "runFreq": 40
+        }
+      },
+      {
+        "name": "Horizontal",
+        "settings": {}
+      },
+      {
+        "name": "FlyEffect",
+        "settings": {
+          "frequency": 10,
+          "runFreq": 50
+        }
+      }
+    ]
+  },
+  {
+    "key": "U",
+    "effects": [
+      {
+        "name": "MiddleDuplication",
+        "settings": {
+          "red": true,
+          "green": true,
+          "blue": true
+        }
+      },
+      {
+        "name": "Disco",
+        "settings": {}
+      },
+      {
+        "name": "ColorScales",
+        "settings": {
+          "red": 255,
+          "green": 80,
+          "blue": 20,
+          "runFreq": 50
+        }
+      }
+    ]
+  },
+  {
+    "key": "I",
+    "effects": [
+      {
+        "name": "Image",
+        "settings": {
+          "path": "./test.png",
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "name": "Image",
+        "settings": {
+          "path": "./test.png",
+          "x": 300,
+          "y": 150,
+          "runFreq": 70
+        }
+      },
+      {
+        "name": "Image",
+        "settings": {
+          "path": "./test.gif",
+          "x": 600,
+          "y": 250,
+          "frameDelay": 3
+        }
+      },
+      {
+        "name": "FlyEffect",
+        "settings": {
+          "frequency": 12,
+          "runFreq": 35
+        }
+      }
+    ]
+  },
+  {
+    "key": "O",
+    "effects": [
+      {
+        "name": "GrayScales",
+        "settings": {}
+      },
+      {
+        "name": "Reverse",
+        "settings": {
+          "vertical": true
+        }
+      },
+      {
+        "name": "Reverse",
+        "settings": {
+          "horizontal": true,
+          "runFreq": 60
+        }
+      },
+      {
+        "name": "SquareSplit",
+        "settings": {
+          "width": 10,
+          "height": 5,
+          "runFreq": 60
+        }
+      }
+    ]
+  },
+  {
+    "key": "G",
+    "effects": [
+      {
+        "name": "ScanlineTear",
+        "settings": {
+          "bandHeight": 5,
+          "maxOffset": 90,
+          "intensity": 85,
+          "rgbOffset": 5,
+          "runFreq": 30,
+          "effectWidth": 250,
+          "effectX": 150,
+          "effectY": 267,
+          "effectHeight": 75
+        }
+      },
+      {
+        "name": "ScanlineTear",
+        "settings": {
+          "bandHeight": 3,
+          "maxOffset": 180,
+          "intensity": 85,
+          "rgbOffset": 5,
+          "runFreq": 100,
+          "effectPart": "face"
+        }
+      },
+      {
+        "name": "ScanlineTear",
+        "settings": {
+          "bandHeight": 3,
+          "maxOffset": 180,
+          "intensity": 85,
+          "rgbOffset": 5,
+          "runFreq": 100,
+          "effectPart": "!face"
+        }
+      },
+      {
+        "name": "Reverse",
+        "settings": {
+          "vertical": true,
+          "effectPart": "face"
+        }
+      }
+    ]
+  },
+  {
+    "key": "B",
+    "effects": [
+      {
+        "name": "Border",
+        "settings": {
+          "effectPart": "face",
+          "green": 255,
+          "thickness": 2,
+          "runFreq": 50
+        }
+      },
+      {
+        "name": "Border",
+        "settings": {
+          "effectPart": "face",
+          "red": 255,
+          "thickness": 2,
+          "runFreq": 10
+        }
+      }
+    ]
+  }
+]
