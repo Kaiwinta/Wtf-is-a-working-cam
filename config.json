@@ -324,6 +324,12 @@
           "thickness": 2,
           "runFreq": 10
         }
+      },
+      {
+        "name": "Blur",
+        "settings": {
+          "effectPart": "!face"
+        }
       }
     ]
   }

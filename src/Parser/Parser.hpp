@@ -16,6 +16,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "Blur.hpp"
 #include "Border.hpp"
 #include "ColorScales.hpp"
 #include "FlyEffect.hpp"
@@ -97,6 +98,7 @@ class Parser {
         {"FlyEffect", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::random::flyEffect::FlyEffect>(settings); }},
         {"SquareSplit", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::random::squareSplit::SquareSplit>(settings); }},
         {"ScanlineTear", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::random::scanlineTear::ScanlineTear>(settings); }},
+        {"Blur", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::blur::Blur>(settings); }},
         {"Image", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::texture::image::Image>(settings); }},
         {"Border", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::border::Border>(settings); }}};
 

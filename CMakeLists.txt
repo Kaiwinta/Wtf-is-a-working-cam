@@ -38,6 +38,7 @@ set(SOURCES
     src/Effects/Reverse/Horizontal/Horizontal.cpp
     src/Effects/Texture/Image/Image.cpp
     src/Effects/Border/Border.cpp
+    src/Effects/Blur/Blur.cpp
 
     src/Tracker/FaceTracker.cpp
 
@@ -61,6 +62,7 @@ target_include_directories(camShit PRIVATE
     ${OpenCV_INCLUDE_DIRS}
     ${PROJECT_SOURCE_DIR}/src/Effects/Reverse
     ${PROJECT_SOURCE_DIR}/src/Effects/Border
+    ${PROJECT_SOURCE_DIR}/src/Effects/Blur
     ${PROJECT_SOURCE_DIR}/src/Effects/Random
     ${PROJECT_SOURCE_DIR}/src/Effects/Random/MiddleDuplication
     ${PROJECT_SOURCE_DIR}/src/Effects/Random/SquareSplit
