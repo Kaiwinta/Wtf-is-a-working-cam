@@ -28,6 +28,8 @@ set(SOURCES
     src/VirtualCamera/VirtualCamera.cpp
     src/Display/Sdl2.cpp
 
+    src/Effects/AEffect.cpp
+
     src/Effects/ColorScales/ColorScales.cpp
 
     src/Effects/Random/MiddleDuplication/MiddleDuplication.cpp
