@@ -9,6 +9,7 @@
 
 #include <cstddef>
 #include <nlohmann/json.hpp>
+#include <stdexcept>
 
 #include "EnumPart.hpp"
 #include "IEffectConfig.hpp"
@@ -34,6 +35,20 @@ class AEffectConfig : public IEffectConfig {
         } else {
             _part = camEnum::EnumPart::NONE;
         }
+
+        if (settings.contains("runElse")) {
+            const auto& runElse = settings["runElse"];
+            if (!runElse.is_object() || !runElse.contains("name") ||
+                !runElse["name"].is_string()) {
+                throw std::invalid_argument(
+                    "'runElse' must be an object with a string 'name'.");
+            }
+            if (!runElse.value("settings", nlohmann::json::object()).is_object()) {
+                throw std::invalid_argument(
+                    "'runElse.settings' must be an object.");
+            }
+            _runElseSettings = runElse;
+        }
     }
 
     virtual int getRunFreq() const override { return _runFreq; }
@@ -55,6 +70,8 @@ class AEffectConfig : public IEffectConfig {
     virtual int getEffectX() const override { return _effectX; }
     virtual int getEffectY() const override { return _effectY; }
     virtual camEnum::EnumPart getEffectPart() const override { return _part; }
+    bool hasRunElse() const { return !_runElseSettings.is_null(); }
+    const nlohmann::json& getRunElseSettings() const { return _runElseSettings; }
 
    protected:
     int _runFreq = 100;
@@ -63,5 +80,6 @@ class AEffectConfig : public IEffectConfig {
     int _effectX = 0;
     int _effectY = 0;
     camEnum::EnumPart _part = camEnum::EnumPart::NONE;
+    nlohmann::json _runElseSettings;
 };
 }  // namespace camshit::effects

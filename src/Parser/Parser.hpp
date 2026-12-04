@@ -16,6 +16,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "AEffect.hpp"
 #include "Blur.hpp"
 #include "Border.hpp"
 #include "ColorScales.hpp"
@@ -46,6 +47,10 @@ class Parser {
    private:
     std::string _configFilePath;
     void addEffect(const std::function<std::shared_ptr<camshit::effects::IEffect>(const nlohmann::json&)>& createEffect, SDL_Keycode keyCode, const nlohmann::json& settings);
+    std::shared_ptr<camshit::effects::IEffect> createConfiguredEffect(
+        const std::string& name, const nlohmann::json& settings) const;
+    std::shared_ptr<camshit::effects::IEffect> createEffectByName(
+        const std::string& name, const nlohmann::json& settings) const;
 
     const std::unordered_map<std::string, SDL_KeyCode> eventMap{
         {"1", SDL_KeyCode::SDLK_1},

@@ -307,7 +307,15 @@
           "effectPart": "face",
           "green": 255,
           "thickness": 2,
-          "runFreq": 50
+          "runFreq": 50,
+          "runElse": {
+            "name": "Border",
+            "settings": {
+              "effectPart": "face",
+              "red": 255,
+              "thickness": 5
+            }
+          }
         }
       },
       {
