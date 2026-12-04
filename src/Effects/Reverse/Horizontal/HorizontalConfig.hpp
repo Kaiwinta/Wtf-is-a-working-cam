@@ -6,6 +6,7 @@
 */
 
 #pragma once
+#include <nlohmann/json.hpp>
 #include <string>
 
 #include "AEffectConfig.hpp"
@@ -19,7 +20,7 @@ class HorizontalConfig : public AEffectConfig {
      * this is due to the fact that the horizontal effect can be a part of the reverse effect, and the reverse effect can be configured with a ReverseConfig.
      */
     HorizontalConfig(ReverseConfig config) : AEffectConfig(config.getRunFreq()) {}
-    HorizontalConfig(std::string params) : AEffectConfig(params) {}
+    HorizontalConfig(const nlohmann::json& settings) : AEffectConfig(settings) {}
     ~HorizontalConfig() = default;
 };
 }  // namespace camshit::effects::reverse::horizontal

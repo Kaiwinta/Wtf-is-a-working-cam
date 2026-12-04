@@ -6,6 +6,7 @@
 */
 
 #pragma once
+#include <nlohmann/json.hpp>
 #include <string>
 
 #include "AEffectConfig.hpp"
@@ -19,7 +20,7 @@ class VerticalConfig : public AEffectConfig {
      * this is due to the fact that the vertical effect can be a part of the reverse effect, and the reverse effect can be configured with a ReverseConfig.
      */
     VerticalConfig(ReverseConfig config) : AEffectConfig(config.getRunFreq()) {}
-    VerticalConfig(std::string params) : AEffectConfig(params) {
+    VerticalConfig(const nlohmann::json& settings) : AEffectConfig(settings) {
     }
     ~VerticalConfig() = default;
 };

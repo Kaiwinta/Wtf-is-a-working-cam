@@ -7,29 +7,62 @@
 
 #include "AEffect.hpp"
 
+#include <utility>
+
 namespace camshit::effects {
-bool AEffect::shouldRunEffect() {
-    if (_runFreq <= 0 || isActive() == false) {
+bool AEffect::canRun() {
+    return _config.getRunFreq() > 0 && isActive();
+}
+
+void AEffect::loadRunElse(const EffectFactory& factory) {
+    if (!_config.hasRunElse()) {
+        return;
+    }
+
+    const nlohmann::json& runElse = _config.getRunElseSettings();
+    const std::string name = runElse["name"].get<std::string>();
+    const nlohmann::json settings =
+        runElse.value("settings", nlohmann::json::object());
+    auto fallback = factory(name, settings);
+    auto* fallbackEffect = dynamic_cast<AEffect*>(fallback.get());
+    if (!fallbackEffect) {
+        throw std::runtime_error(
+            "The runElse effect '" + name + "' is not a supported effect.");
+    }
+
+    fallbackEffect->loadRunElse(factory);
+    fallback->toggle();
+    _runElseEffect = std::move(fallback);
+}
+
+bool AEffect::_shouldRunEffect() {
+    if (!canRun()) {
         return false;
     }
     int randomValue = rand() % 100;
-    return randomValue < _runFreq;
+    return randomValue < _config.getRunFreq();
 }
 
 void AEffect::applyEffect(unsigned char* frame_data, size_t height, size_t width) {
+    if (!_shouldRunEffect()) {
+        if (_runElseEffect) {
+            _runElseEffect->applyEffect(frame_data, height, width);
+        }
+        return;
+    }
     if (!frame_data || height == 0 || width == 0)
         return;
     if (height > static_cast<size_t>(std::numeric_limits<int>::max()) || width > static_cast<size_t>(std::numeric_limits<int>::max()))
         throw std::length_error("Frame dimensions exceed OpenCV's supported range");
 
     if (_config.getEffectPart() == camEnum::EnumPart::NONE) {
-        computeAndApplyEffectToRegion(frame_data, height, width);
+        _computeAndApplyEffectToRegion(frame_data, height, width);
     } else {
-        computeAndApplyEffectToBodyRegion(frame_data, height, width);
+        _computeAndApplyEffectToBodyRegion(frame_data, height, width);
     }
 }
 
-void AEffect::computeAndApplyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) {
+void AEffect::_computeAndApplyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) {
     // Camera frame
     const int frameHeight = static_cast<int>(height);
     const int frameWidth = static_cast<int>(width);
@@ -51,7 +84,7 @@ void AEffect::computeAndApplyEffectToRegion(unsigned char* frame_data, size_t he
     region.copyTo(frame(part));
 }
 
-void AEffect::computeAndApplyEffectToBodyRegion(unsigned char* frame_data, size_t height, size_t width) {
+void AEffect::_computeAndApplyEffectToBodyRegion(unsigned char* frame_data, size_t height, size_t width) {
     cv::Mat frame(static_cast<int>(height), static_cast<int>(width), CV_8UC3, frame_data);
     cv::Rect part;
 

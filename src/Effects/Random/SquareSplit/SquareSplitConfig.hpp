@@ -7,23 +7,18 @@
 
 #pragma once
 
-#include <iostream>
+#include <nlohmann/json.hpp>
 #include <string>
 
 #include "AEffectConfig.hpp"
-#include "ParamUtils.hpp"
 
 namespace camshit::effects::random::squareSplit {
 class SquareSplitConfig : public AEffectConfig {
    public:
     SquareSplitConfig(unsigned int width, unsigned int height) : nbWidthRectangles(width), nbHeightRectangles(height) {}
-    SquareSplitConfig(std::string params) : AEffectConfig(params) {
-        nbWidthRectangles = parser::utils::ParamUtils::getParamValueOrDefault<unsigned int>(params, "width", 1, [](const std::string& str) {
-            return std::stoi(str);
-        });
-        nbHeightRectangles = parser::utils::ParamUtils::getParamValueOrDefault<unsigned int>(params, "height", 1, [](const std::string& str) {
-            return std::stoi(str);
-        });
+    SquareSplitConfig(const nlohmann::json& settings) : AEffectConfig(settings) {
+        nbWidthRectangles = settings.value("width", 1u);
+        nbHeightRectangles = settings.value("height", 1u);
         nbHeightRectangles = std::max(1u, nbHeightRectangles);
         nbWidthRectangles = std::max(1u, nbWidthRectangles);
     }

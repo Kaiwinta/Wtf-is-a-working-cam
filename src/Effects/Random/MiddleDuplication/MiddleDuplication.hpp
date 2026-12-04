@@ -14,8 +14,7 @@ namespace camshit::effects::random::middleDuplication {
 
 class MiddleDuplication : public AEffect {
    public:
-    MiddleDuplication(bool switchRed, bool switchGreen, bool switchBlue) : AEffect(), _config(switchRed, switchGreen, switchBlue) {}
-    MiddleDuplication(std::string params) : AEffect(params), _config(params) {}
+    MiddleDuplication(const nlohmann::json& settings) : AEffect(settings), _config(settings) {}
     MiddleDuplication(MiddleDuplicationConfig config) : AEffect(config), _config(config) {}
     ~MiddleDuplication() override = default;
 

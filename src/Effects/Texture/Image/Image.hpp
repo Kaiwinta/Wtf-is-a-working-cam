@@ -19,9 +19,7 @@ namespace camshit::effects::texture::image {
 
 class Image : public AEffect {
    public:
-    Image(int xOffset, int yOffset, const std::string& path) : AEffect(), _config(xOffset, yOffset, path) { buildEffect(); }
-    Image(const ImageConfig& config) : AEffect(config), _config(config) { buildEffect(); }
-    Image(const std::string& params) : AEffect(params), _config(params) { buildEffect(); }
+    Image(const nlohmann::json& settings) : AEffect(settings), _config(settings) { buildEffect(); }
     ~Image() override = default;
 
     void applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) override;

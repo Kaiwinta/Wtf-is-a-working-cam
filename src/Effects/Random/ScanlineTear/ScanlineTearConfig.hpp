@@ -8,32 +8,20 @@
 #pragma once
 
 #include <algorithm>
+#include <nlohmann/json.hpp>
 #include <string>
 
 #include "AEffectConfig.hpp"
-#include "ParamUtils.hpp"
 
 namespace camshit::effects::random::scanlineTear {
 class ScanlineTearConfig : public AEffectConfig {
    public:
     ScanlineTearConfig() = default;
-    explicit ScanlineTearConfig(const std::string& params) : AEffectConfig(params) {
-        bandHeight = parser::utils::ParamUtils::getParamValueOrDefault<int>(
-            params, "bandHeight", 6, [](const std::string& value) {
-                return std::stoi(value);
-            });
-        maxOffset = parser::utils::ParamUtils::getParamValueOrDefault<int>(
-            params, "maxOffset", 48, [](const std::string& value) {
-                return std::stoi(value);
-            });
-        intensity = parser::utils::ParamUtils::getParamValueOrDefault<int>(
-            params, "intensity", 75, [](const std::string& value) {
-                return std::stoi(value);
-            });
-        rgbOffset = parser::utils::ParamUtils::getParamValueOrDefault<int>(
-            params, "rgbOffset", 3, [](const std::string& value) {
-                return std::stoi(value);
-            });
+    explicit ScanlineTearConfig(const nlohmann::json& settings) : AEffectConfig(settings) {
+        bandHeight = settings.value("bandHeight", 6);
+        maxOffset = settings.value("maxOffset", 48);
+        intensity = settings.value("intensity", 75);
+        rgbOffset = settings.value("rgbOffset", 3);
 
         bandHeight = std::max(1, bandHeight);
         maxOffset = std::max(0, maxOffset);

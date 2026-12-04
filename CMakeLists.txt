@@ -14,6 +14,7 @@ set(CMAKE_BUILD_TYPE Release)
 find_package(SDL2 REQUIRED)
 include_directories(${SDL2_INCLUDE_DIRS})
 find_package(OpenCV REQUIRED COMPONENTS core)
+find_package(nlohmann_json 3.2.0 REQUIRED)
 
 
 # Source files
@@ -23,8 +24,6 @@ set(SOURCES
     src/Camera/Camera.cpp
 
     src/Parser/Parser.cpp
-    src/Parser/Utils/ParamUtils.cpp
-
     src/VirtualCamera/VirtualCamera.cpp
     src/Display/Sdl2.cpp
 
@@ -34,12 +33,12 @@ set(SOURCES
     src/Effects/Random/SquareSplit/SquareSplit.cpp
     src/Effects/Random/FlyEffect/FlyEffect.cpp
     src/Effects/Random/ScanlineTear/ScanlineTear.cpp
-    src/Effects/Random/Tests/Test.cpp
     src/Effects/Reverse/Reverse.cpp
     src/Effects/Reverse/Vertical/Vertical.cpp
     src/Effects/Reverse/Horizontal/Horizontal.cpp
     src/Effects/Texture/Image/Image.cpp
     src/Effects/Border/Border.cpp
+    src/Effects/Blur/Blur.cpp
 
     src/Tracker/FaceTracker.cpp
 
@@ -55,7 +54,6 @@ target_include_directories(camShit PRIVATE
     ${PROJECT_SOURCE_DIR}/src/
     ${PROJECT_SOURCE_DIR}/src/Camera
     ${PROJECT_SOURCE_DIR}/src/Parser
-    ${PROJECT_SOURCE_DIR}/src/Parser/Utils
     ${PROJECT_SOURCE_DIR}/src/CamShit
     ${PROJECT_SOURCE_DIR}/src/VirtualCamera
     ${PROJECT_SOURCE_DIR}/src/Display
@@ -64,12 +62,12 @@ target_include_directories(camShit PRIVATE
     ${OpenCV_INCLUDE_DIRS}
     ${PROJECT_SOURCE_DIR}/src/Effects/Reverse
     ${PROJECT_SOURCE_DIR}/src/Effects/Border
+    ${PROJECT_SOURCE_DIR}/src/Effects/Blur
     ${PROJECT_SOURCE_DIR}/src/Effects/Random
     ${PROJECT_SOURCE_DIR}/src/Effects/Random/MiddleDuplication
     ${PROJECT_SOURCE_DIR}/src/Effects/Random/SquareSplit
     ${PROJECT_SOURCE_DIR}/src/Effects/Random/FlyEffect
     ${PROJECT_SOURCE_DIR}/src/Effects/Random/ScanlineTear
-    ${PROJECT_SOURCE_DIR}/src/Effects/Random/Tests
     ${PROJECT_SOURCE_DIR}/src/Effects/ColorScales
     ${PROJECT_SOURCE_DIR}/src/Effects/Reverse/Vertical
     ${PROJECT_SOURCE_DIR}/src/Effects/Reverse/Horizontal
@@ -83,6 +81,7 @@ target_include_directories(camShit PRIVATE
 # Link libraries
 target_link_libraries(camShit PRIVATE
     ${SDL2_LIBRARIES}
+    nlohmann_json::nlohmann_json
     ${OpenCV_LIBS}
     opencv_imgproc
     opencv_objdetect

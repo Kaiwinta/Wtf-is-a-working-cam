@@ -8,35 +8,23 @@
 #pragma once
 
 #include <cstddef>
+#include <nlohmann/json.hpp>
+#include <stdexcept>
 
 #include "EnumPart.hpp"
 #include "IEffectConfig.hpp"
-#include "ParamUtils.hpp"
 
 namespace camshit::effects {
 class AEffectConfig : public IEffectConfig {
    public:
     AEffectConfig(int runFreq = 100) : _runFreq(runFreq) {}
-    AEffectConfig(const std::string& params) {
-        _runFreq = parser::utils::ParamUtils::getParamValueOrDefault<int>(params, "runFreq", 100, [](const std::string& str) {
-            return std::stoi(str);
-        });
-        _effectHeight = parser::utils::ParamUtils::getParamValueOrDefault<int>(params, "effectHeight", -1, [](const std::string& str) {
-            return std::stoi(str);
-        });
-        _effectWidth = parser::utils::ParamUtils::getParamValueOrDefault<int>(params, "effectWidth", -1, [](const std::string& str) {
-            return std::stoi(str);
-        });
-        _effectX = parser::utils::ParamUtils::getParamValueOrDefault<int>(params, "effectX", 0, [](const std::string& str) {
-            return std::stoi(str);
-        });
-        _effectY = parser::utils::ParamUtils::getParamValueOrDefault<int>(params, "effectY", 0, [](const std::string& str) {
-            return std::stoi(str);
-        });
-
-        std::string partParam = parser::utils::ParamUtils::getParamValueOrDefault<std::string>(params, "effectPart", "", [](const std::string& str) {
-            return str;
-        });
+    AEffectConfig(const nlohmann::json& settings) {
+        _runFreq = settings.value("runFreq", 100);
+        _effectHeight = settings.value("effectHeight", -1);
+        _effectWidth = settings.value("effectWidth", -1);
+        _effectX = settings.value("effectX", 0);
+        _effectY = settings.value("effectY", 0);
+        const std::string partParam = settings.value("effectPart", std::string{});
 
         if (partParam == "face" || partParam == "FACE") {
             _part = camEnum::EnumPart::FACE;
@@ -46,6 +34,20 @@ class AEffectConfig : public IEffectConfig {
             _part = camEnum::EnumPart::BACKGROUND;
         } else {
             _part = camEnum::EnumPart::NONE;
+        }
+
+        if (settings.contains("runElse")) {
+            const auto& runElse = settings["runElse"];
+            if (!runElse.is_object() || !runElse.contains("name") ||
+                !runElse["name"].is_string()) {
+                throw std::invalid_argument(
+                    "'runElse' must be an object with a string 'name'.");
+            }
+            if (!runElse.value("settings", nlohmann::json::object()).is_object()) {
+                throw std::invalid_argument(
+                    "'runElse.settings' must be an object.");
+            }
+            _runElseSettings = runElse;
         }
     }
 
@@ -68,6 +70,8 @@ class AEffectConfig : public IEffectConfig {
     virtual int getEffectX() const override { return _effectX; }
     virtual int getEffectY() const override { return _effectY; }
     virtual camEnum::EnumPart getEffectPart() const override { return _part; }
+    bool hasRunElse() const { return !_runElseSettings.is_null(); }
+    const nlohmann::json& getRunElseSettings() const { return _runElseSettings; }
 
    protected:
     int _runFreq = 100;
@@ -76,5 +80,6 @@ class AEffectConfig : public IEffectConfig {
     int _effectX = 0;
     int _effectY = 0;
     camEnum::EnumPart _part = camEnum::EnumPart::NONE;
+    nlohmann::json _runElseSettings;
 };
 }  // namespace camshit::effects

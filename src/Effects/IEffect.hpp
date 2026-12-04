@@ -19,10 +19,10 @@ class IEffect {
      */
     virtual bool isActive() const = 0;
     /**
-     * @brief Determines whether the effect should be applied to the current frame based on its run frequency.
+     * @brief Determines whether the effect can be run this frame (just checking active and valid runFreq).
      * @return true if the effect should run, false otherwise.
      */
-    virtual bool shouldRunEffect() = 0;
+    virtual bool canRun() = 0;
     virtual void toggle() = 0;
 };
 }  // namespace camshit::effects

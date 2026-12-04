@@ -9,14 +9,15 @@
 
 #include <SDL2/SDL.h>
 
-#include <fstream>
 #include <functional>
-#include <iostream>
 #include <memory>
+#include <nlohmann/json.hpp>
 #include <string>
 #include <unordered_map>
 #include <vector>
 
+#include "AEffect.hpp"
+#include "Blur.hpp"
 #include "Border.hpp"
 #include "ColorScales.hpp"
 #include "FlyEffect.hpp"
@@ -26,7 +27,6 @@
 #include "Reverse.hpp"
 #include "ScanlineTear.hpp"
 #include "SquareSplit.hpp"
-#include "Test.hpp"
 #include "Vertical.hpp"
 
 namespace camshit::parser {
@@ -46,10 +46,11 @@ class Parser {
 
    private:
     std::string _configFilePath;
-    FILE* _file;
-    std::string cleanLine(std::string line);
-    std::string cleanSpaces(std::string line);
-    void addEffect(std::function<std::shared_ptr<camshit::effects::IEffect>(const std::string&)> createEffect, const SDL_Keycode keyCode, const std::string& params);
+    void addEffect(const std::function<std::shared_ptr<camshit::effects::IEffect>(const nlohmann::json&)>& createEffect, SDL_Keycode keyCode, const nlohmann::json& settings);
+    std::shared_ptr<camshit::effects::IEffect> createConfiguredEffect(
+        const std::string& name, const nlohmann::json& settings) const;
+    std::shared_ptr<camshit::effects::IEffect> createEffectByName(
+        const std::string& name, const nlohmann::json& settings) const;
 
     const std::unordered_map<std::string, SDL_KeyCode> eventMap{
         {"1", SDL_KeyCode::SDLK_1},
@@ -91,20 +92,37 @@ class Parser {
 
     std::vector<std::vector<std::shared_ptr<camshit::effects::IEffect>>> _effects;
 
-    const std::unordered_map<std::string, std::function<std::shared_ptr<camshit::effects::IEffect>(const std::string&)>> effectMap = {
-        {"GrayScales", [](const std::string& data) { return std::make_shared<camshit::effects::color_scales::ColorScales>(data); }},
-        {"ColorScales", [](const std::string& data) { return std::make_shared<camshit::effects::color_scales::ColorScales>(data); }},
-        {"Disco", [](const std::string&) { return std::make_shared<camshit::effects::color_scales::ColorScales>(125, 125, 125, true); }},
-        {"MiddleDuplication", [](const std::string& data) { return std::make_shared<camshit::effects::random::middleDuplication::MiddleDuplication>(data); }},
-        {"Vertical", [](const std::string& data) { return std::make_shared<camshit::effects::reverse::vertical::Vertical>(data); }},
-        {"Reverse", [](const std::string& data) { return std::make_shared<camshit::effects::reverse::Reverse>(data); }},
-        {"Horizontal", [](const std::string& data) { return std::make_shared<camshit::effects::reverse::horizontal::Horizontal>(data); }},
-        {"FlyEffect", [](const std::string& data) { return std::make_shared<camshit::effects::random::flyEffect::FlyEffect>(data); }},
-        {"SquareSplit", [](const std::string& data) { return std::make_shared<camshit::effects::random::squareSplit::SquareSplit>(data); }},
-        {"ScanlineTear", [](const std::string& data) { return std::make_shared<camshit::effects::random::scanlineTear::ScanlineTear>(data); }},
-        {"Image", [](const std::string& data) { return std::make_shared<camshit::effects::texture::image::Image>(data); }},
-        {"Border", [](const std::string& data) { return std::make_shared<camshit::effects::border::Border>(data); }},
-        {"Test", [](const std::string& data) { return std::make_shared<camshit::effects::random::test::Test>(); }}};
+    const std::unordered_map<std::string, std::function<std::shared_ptr<camshit::effects::IEffect>(const nlohmann::json&)>> effectMap = {
+        {"GrayScales", [](const nlohmann::json& s) { return std::make_shared<camshit::effects::color_scales::ColorScales>(getShortCutSettings(s, "GrayScales")); }},
+        {"Disco", [](const nlohmann::json& s) { return std::make_shared<camshit::effects::color_scales::ColorScales>(getShortCutSettings(s, "Disco")); }},
+        {"ColorScales", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::color_scales::ColorScales>(settings); }},
+        {"MiddleDuplication", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::random::middleDuplication::MiddleDuplication>(settings); }},
+        {"Vertical", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::reverse::vertical::Vertical>(settings); }},
+        {"Reverse", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::reverse::Reverse>(camshit::effects::reverse::ReverseConfig(settings)); }},
+        {"Horizontal", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::reverse::horizontal::Horizontal>(settings); }},
+        {"FlyEffect", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::random::flyEffect::FlyEffect>(settings); }},
+        {"SquareSplit", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::random::squareSplit::SquareSplit>(settings); }},
+        {"ScanlineTear", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::random::scanlineTear::ScanlineTear>(settings); }},
+        {"Blur", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::blur::Blur>(settings); }},
+        {"Image", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::texture::image::Image>(settings); }},
+        {"Border", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::border::Border>(settings); }}};
+
+    static nlohmann::json withDefaults(const nlohmann::json& settings,
+                                       const nlohmann::json& defaults) {
+        nlohmann::json result = defaults;
+        if (settings.is_object())
+            result.update(settings);  // user values can override the defaults
+        return result;
+    }
+
+    static nlohmann::json getShortCutSettings(const nlohmann::json& settings,
+                                              const std::string& effectName) {
+        if (effectName == "GrayScales")
+            return withDefaults(settings, {{"red", 125}, {"green", 125}, {"blue", 125}, {"disco", false}});
+        if (effectName == "Disco")
+            return withDefaults(settings, {{"red", 125}, {"green", 125}, {"blue", 125}, {"disco", true}});
+        return settings;
+    }
 
     std::unordered_map<SDL_Keycode, size_t> _keyEffectMap;
 };

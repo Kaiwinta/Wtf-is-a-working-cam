@@ -18,7 +18,7 @@
 namespace camshit::effects::border {
 class Border : public AEffect {
    public:
-    Border(std::string params) : AEffect(params), _config(params) {}
+    Border(const nlohmann::json& settings) : AEffect(settings), _config(settings) {}
     ~Border() = default;
 
     void applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) override;
