@@ -117,9 +117,6 @@ void CamShit::processFrame() {
             continue;
         }
         for (const std::shared_ptr<effects::IEffect>& effect : _effects[effectIndex]) {
-            if (!effect->shouldRunEffect()) {
-                continue;
-            }
             effect->applyEffect(_rgbFrameDatas, _height, _width);
         }
     }

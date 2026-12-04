@@ -16,6 +16,8 @@
 #include <unordered_map>
 #include <vector>
 
+#include "AEffect.hpp"
+#include "Blur.hpp"
 #include "Border.hpp"
 #include "ColorScales.hpp"
 #include "FlyEffect.hpp"
@@ -45,6 +47,10 @@ class Parser {
    private:
     std::string _configFilePath;
     void addEffect(const std::function<std::shared_ptr<camshit::effects::IEffect>(const nlohmann::json&)>& createEffect, SDL_Keycode keyCode, const nlohmann::json& settings);
+    std::shared_ptr<camshit::effects::IEffect> createConfiguredEffect(
+        const std::string& name, const nlohmann::json& settings) const;
+    std::shared_ptr<camshit::effects::IEffect> createEffectByName(
+        const std::string& name, const nlohmann::json& settings) const;
 
     const std::unordered_map<std::string, SDL_KeyCode> eventMap{
         {"1", SDL_KeyCode::SDLK_1},
@@ -97,6 +103,7 @@ class Parser {
         {"FlyEffect", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::random::flyEffect::FlyEffect>(settings); }},
         {"SquareSplit", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::random::squareSplit::SquareSplit>(settings); }},
         {"ScanlineTear", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::random::scanlineTear::ScanlineTear>(settings); }},
+        {"Blur", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::blur::Blur>(settings); }},
         {"Image", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::texture::image::Image>(settings); }},
         {"Border", [](const nlohmann::json& settings) { return std::make_shared<camshit::effects::border::Border>(settings); }}};
 

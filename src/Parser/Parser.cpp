@@ -58,9 +58,45 @@ void Parser::parse() {
             if (!settings.is_object()) {
                 throw std::runtime_error("The 'settings' value for effect '" + name + "' must be an object.");
             }
-            addEffect(effectIt->second, keyIt->second, settings);
+            addEffect(
+                [this, name](const nlohmann::json& effectSettings) {
+                    return createConfiguredEffect(name, effectSettings);
+                },
+                keyIt->second,
+                settings);
         }
     }
+}
+
+std::shared_ptr<camshit::effects::IEffect> Parser::createConfiguredEffect(
+    const std::string& name, const nlohmann::json& settings) const {
+    auto effect = createEffectByName(name, settings);
+    if (!settings.contains("runElse")) {
+        return effect;
+    }
+
+    auto* effectWithFallback =
+        dynamic_cast<camshit::effects::AEffect*>(effect.get());
+    if (!effectWithFallback) {
+        throw std::runtime_error(
+            "The effect '" + name + "' does not support a 'runElse' effect.");
+    }
+
+    effectWithFallback->loadRunElse(
+        [this](const std::string& fallbackName,
+               const nlohmann::json& fallbackSettings) {
+            return createEffectByName(fallbackName, fallbackSettings);
+        });
+    return effect;
+}
+
+std::shared_ptr<camshit::effects::IEffect> Parser::createEffectByName(
+    const std::string& name, const nlohmann::json& settings) const {
+    const auto effectIt = effectMap.find(name);
+    if (effectIt == effectMap.end()) {
+        throw std::runtime_error("Invalid effect in config file: " + name);
+    }
+    return effectIt->second(settings);
 }
 
 void Parser::addEffect(const std::function<std::shared_ptr<camshit::effects::IEffect>(const nlohmann::json&)>& createEffect, SDL_Keycode keyCode, const nlohmann::json& settings) {

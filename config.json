@@ -270,18 +270,8 @@
           "effectWidth": 250,
           "effectX": 150,
           "effectY": 267,
-          "effectHeight": 75
-        }
-      },
-      {
-        "name": "ScanlineTear",
-        "settings": {
-          "bandHeight": 3,
-          "maxOffset": 180,
-          "intensity": 85,
-          "rgbOffset": 5,
-          "runFreq": 100,
-          "effectPart": "face"
+          "effectHeight": 75,
+          "effectPart": "!face"
         }
       },
       {
@@ -296,10 +286,14 @@
         }
       },
       {
-        "name": "Reverse",
+        "name": "ScanlineTear",
         "settings": {
-          "vertical": true,
-          "effectPart": "face"
+          "bandHeight": 3,
+          "maxOffset": 180,
+          "intensity": 85,
+          "rgbOffset": 5,
+          "runFreq": 100,
+          "effectPart": "!face"
         }
       }
     ]
@@ -313,7 +307,15 @@
           "effectPart": "face",
           "green": 255,
           "thickness": 2,
-          "runFreq": 50
+          "runFreq": 50,
+          "runElse": {
+            "name": "Border",
+            "settings": {
+              "effectPart": "face",
+              "red": 255,
+              "thickness": 5
+            }
+          }
         }
       },
       {
@@ -323,6 +325,12 @@
           "red": 255,
           "thickness": 2,
           "runFreq": 10
+        }
+      },
+      {
+        "name": "Blur",
+        "settings": {
+          "effectPart": "!face"
         }
       }
     ]
