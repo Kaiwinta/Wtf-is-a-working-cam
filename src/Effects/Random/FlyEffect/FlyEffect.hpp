@@ -12,16 +12,15 @@
 
 namespace camshit::effects::random::flyEffect {
 
-    class FlyEffect : public AEffect {
-        public:
-            FlyEffect(unsigned int frequency) : AEffect(), _config(frequency) {}
-            FlyEffect(std::string params) : AEffect(), _config(params) {}
-            FlyEffect(FlyEffectConfig config) : AEffect(), _config(config) {}
-            ~FlyEffect() override = default;
+class FlyEffect : public AEffect {
+   public:
+    FlyEffect(const nlohmann::json& settings) : AEffect(settings), _config(settings) {}
+    FlyEffect(FlyEffectConfig config) : AEffect(), _config(config) {}
+    ~FlyEffect() override = default;
 
-            void applyEffect(unsigned char* frame_data, size_t height, size_t width) override;
-        
-        private:
-            FlyEffectConfig _config;
-    };
-}
+    void applyEffectToRegion(unsigned char* frame_data, size_t height, size_t width) override;
+
+   private:
+    FlyEffectConfig _config;
+};
+}  // namespace camshit::effects::random::flyEffect

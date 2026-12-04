@@ -7,22 +7,21 @@
 
 #pragma once
 
+#include <nlohmann/json.hpp>
 #include <string>
-#include <iostream>
 
-#include "ParamUtils.hpp"
+#include "AEffectConfig.hpp"
 
 namespace camshit::effects::random::flyEffect {
-    class FlyEffectConfig {
-    public:
-        FlyEffectConfig(unsigned int frequency) : frequency(frequency) {}
-        FlyEffectConfig(std::string params) {
-            frequency = parser::utils::ParamUtils::getParamValueOrDefault<unsigned int>(params, "frequency", 1, [](const std::string& str) {
-                return std::stoi(str);
-            });
-        }
-        ~FlyEffectConfig() = default;
+class FlyEffectConfig : public AEffectConfig {
+   public:
+    FlyEffectConfig(unsigned int frequency)
+        : frequency(frequency) {}
+    FlyEffectConfig(const nlohmann::json& settings) : AEffectConfig(settings) {
+        frequency = settings.value("frequency", 1u);
+    }
+    ~FlyEffectConfig() = default;
 
-        unsigned int frequency = 0;
-    };
-}
+    unsigned int frequency = 0;
+};
+}  // namespace camshit::effects::random::flyEffect

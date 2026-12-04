@@ -2,7 +2,7 @@
 
 Getting camera real time images
 
-Applying modification: 
+Applying modification:
 - Color compression
 - Reverse Effect
 - Gray shades
@@ -12,7 +12,7 @@ Applying modification:
 
 Modifying Camera stream data
 
-- Adding Images 
+- Adding Images
 - Playing Video
 
 Optionnal: Play with the Mic aswell:

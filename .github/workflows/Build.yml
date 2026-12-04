@@ -18,7 +18,7 @@ jobs:
 
       - name: Mark Repository as Safe
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-    
+
       - name: Install Dependencies
         run: |
           sudo apt-get update
@@ -41,4 +41,3 @@ jobs:
       - name: Launch tests
         run: make tests_script
         timeout-minutes: 3
-

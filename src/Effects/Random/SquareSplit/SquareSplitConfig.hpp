@@ -7,28 +7,24 @@
 
 #pragma once
 
+#include <nlohmann/json.hpp>
 #include <string>
-#include <iostream>
 
-#include "ParamUtils.hpp"
+#include "AEffectConfig.hpp"
 
 namespace camshit::effects::random::squareSplit {
-    class SquareSplitConfig {
-        public:
-            SquareSplitConfig(unsigned int width, unsigned int height) : nbWidthRectangles(width), nbHeightRectangles(height) {}
-            SquareSplitConfig(std::string params) {
-                nbWidthRectangles = parser::utils::ParamUtils::getParamValueOrDefault<unsigned int>(params, "width", 1, [](const std::string& str) {
-                    return std::stoi(str);
-                });
-                nbHeightRectangles = parser::utils::ParamUtils::getParamValueOrDefault<unsigned int>(params, "height", 1, [](const std::string& str) {
-                    return std::stoi(str);
-                });
-                nbHeightRectangles = std::max(1u, nbHeightRectangles);
-                nbWidthRectangles = std::max(1u, nbWidthRectangles);
-            }
-            ~SquareSplitConfig() = default;
+class SquareSplitConfig : public AEffectConfig {
+   public:
+    SquareSplitConfig(unsigned int width, unsigned int height) : nbWidthRectangles(width), nbHeightRectangles(height) {}
+    SquareSplitConfig(const nlohmann::json& settings) : AEffectConfig(settings) {
+        nbWidthRectangles = settings.value("width", 1u);
+        nbHeightRectangles = settings.value("height", 1u);
+        nbHeightRectangles = std::max(1u, nbHeightRectangles);
+        nbWidthRectangles = std::max(1u, nbWidthRectangles);
+    }
+    ~SquareSplitConfig() = default;
 
-            unsigned int nbWidthRectangles = 1;
-            unsigned int nbHeightRectangles = 1;
-    };
-}
+    unsigned int nbWidthRectangles = 1;
+    unsigned int nbHeightRectangles = 1;
+};
+}  // namespace camshit::effects::random::squareSplit

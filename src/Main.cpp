@@ -10,7 +10,7 @@
 int main() {
     const std::string cameraPath = "/dev/video0";
     const std::string virtualCameraPath = "/dev/video2";
-    const std::string configFilePath = ".key-config";
+    const std::string configFilePath = "config.json";
     const int width = 1280;
     const int height = 720;
 

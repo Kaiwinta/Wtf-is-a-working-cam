@@ -7,25 +7,25 @@
 
 #pragma once
 
+#include <nlohmann/json.hpp>
 #include <string>
 
-namespace camshit::effects::random::middleDuplication {
-    class MiddleDuplicationConfig {
-    public:
-        MiddleDuplicationConfig(bool switchRed, bool switchGreen, bool switchBlue)
-            : switchRed(switchRed), switchGreen(switchGreen), switchBlue(switchBlue) {}
-        MiddleDuplicationConfig(std::string params) {
-            if (params.find("red") != std::string::npos)
-                switchRed = true;
-            if (params.find("green") != std::string::npos)
-                switchGreen = true;
-            if (params.find("blue") != std::string::npos)
-                switchBlue = true;
-        }
-        ~MiddleDuplicationConfig() = default;
+#include "AEffectConfig.hpp"
 
-        bool switchRed = false;
-        bool switchGreen = false;
-        bool switchBlue = false;
-    };
-}
+namespace camshit::effects::random::middleDuplication {
+class MiddleDuplicationConfig : public AEffectConfig {
+   public:
+    MiddleDuplicationConfig(bool switchRed, bool switchGreen, bool switchBlue)
+        : switchRed(switchRed), switchGreen(switchGreen), switchBlue(switchBlue) {}
+    MiddleDuplicationConfig(const nlohmann::json& settings) : AEffectConfig(settings) {
+        switchRed = settings.value("red", false);
+        switchGreen = settings.value("green", false);
+        switchBlue = settings.value("blue", false);
+    }
+    ~MiddleDuplicationConfig() = default;
+
+    bool switchRed = false;
+    bool switchGreen = false;
+    bool switchBlue = false;
+};
+}  // namespace camshit::effects::random::middleDuplication
