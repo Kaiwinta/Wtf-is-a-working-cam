@@ -16,7 +16,7 @@ cv::Rect FaceTracker::detect(const cv::Mat& bgr) {
     if (!_det) {
         try {
             _det = cv::FaceDetectorYN::create(
-                "models/face_detection_yunet_2023mar.onnx", "", cv::Size(DETECT_WIDTH, DETECT_WIDTH), 0.7f, 0.3f, 50);
+                "models/face_detection_yunet_2026may.onnx", "", cv::Size(DETECT_WIDTH, DETECT_WIDTH), 0.7f, 0.3f, 50);
         } catch (const cv::Exception& e) {
             std::cerr << "FaceTracker: cannot load model: " << e.what() << std::endl;
             _initFailed = true;
