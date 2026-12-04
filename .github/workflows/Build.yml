@@ -24,14 +24,6 @@ jobs:
           sudo apt-get update
           xargs -a .apt-dependencies sudo apt-get install -y
 
-      - name: Install Open-cv
-        run: |
-          git clone https://github.com/opencv/opencv.git
-          mkdir -p build && cd build
-          cmake ../opencv
-          make -j4
-          sudo make install
-          
       - name: Launch make re
         run: make re
         timeout-minutes: 3
