@@ -1,3 +1,4 @@
 libsdl2-dev
 libjpeg-dev
 libopencv-dev
+nlohmann-json3-dev
